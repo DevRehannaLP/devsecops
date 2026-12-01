@@ -1,7 +1,7 @@
 # ☬ DevRehannaLP ☬ | Linux System Administator | DevSecOps Master File
 
 - **Version:** 3.0 (The Professional Blueprint)
-- **Updated:** November 25, 2026
+- **Updated:** December 01, 2026
 - **Identity:** rlpor | "<rlportee83@proton.me>"
 
 ## Table of Contents (TOC)
@@ -117,4 +117,4 @@ All professional work now lives in `~/git_repos/devsecops/`:
         C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe so it learns
         to trust your admin tools.
 
-- ∞ ☬ DevRehannaLP ☬ ∞ 2026-11-25
+- ∞ ☬ DevRehannaLP ☬ ∞ 2026-12-01

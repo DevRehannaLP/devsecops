@@ -111,16 +111,10 @@ All professional work now lives in `~/git_repos/devsecops/`:
       infrastructure as Code (IaC) principles.
   - [x] **Check to see if my current resume needs to be updated since the
         things I have learned have increased.**
-  - [ ] Now that the resume has been updated, make an amazing cover letter.
+  - [x] Now that the resume has been updated, make an amazing cover letter.
   - [ ] We will add an exclusion in Malwarebytes for
         C:\Windows\System32\dism.exe and
         C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe so it learns
         to trust your admin tools.
-  - [ ] Once all training for CompTIA Linux+ is completed
-  - Windows → Set up Task Scheduler to run winget upgrade --all automatically
-    every morning at login. No PowerShell needed.
-  - VMware Linux → Set up a cron job to run apt update && apt upgrade automatically.
-  - Samsung S10 → Set up a Termux cron job (using termux-services or at)
-    to run apt update && apt upgrade.
 
 - ∞ ☬ DevRehannaLP ☬ ∞ 2026-11-25

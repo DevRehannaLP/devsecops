@@ -48,6 +48,9 @@
 
 ## 7. PAM (Pluggable Authentication Modules)
 
-- **Concept:** A system Linux uses to authenticate users (enforcing password complexity, locking accounts after failed attempts).
-- **Exam Keywords:** `pam_faillock` (modern RHEL/Ubuntu) or `pam_tally2` (older systems) are the specific modules used to lock accounts after X failed attempts.
-- _Rule:_ You don't need to memorize the config files, just know what PAM does and those module names.
+- **Concept:** A system Linux uses to authenticate users (enforcing password
+  complexity, locking accounts after failed attempts).
+- **Exam Keywords:** `pam_faillock` (modern RHEL/Ubuntu) or `pam_tally2`
+  (older systems) are the specific modules used to lock accounts after X failed attempts.
+- _Rule:_ You don't need to memorize the config files, just know what PAM does
+  and those module names.

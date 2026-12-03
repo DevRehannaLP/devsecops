@@ -99,9 +99,24 @@ _How systems talk to each other and the future of infrastructure._
 
 - **`curl`**: Command-line tool for transferring data with URLs.
   - Example: `curl -s https://api.github.com`
-- **`jq`**: Command-line JSON processor. Used to parse and format the output of APIs.
+- **`curl` flags:**
+  - `-s`: Silent mode (hides the progress meter, essential for piping into
+    other tools).
+- **`jq`**: Command-line JSON processor. Used to parse and format the output of
+  APIs.
   - Example: `curl -s https://api.example.com/data | jq '.name'`
-- **IaC (Infrastructure as Code) Principles**: Managing and provisioning computing infrastructure through machine-readable definition files (e.g., Terraform, Ansible), rather than physical hardware configuration or interactive configuration tools.
+- **`jq` flags & tricks:**
+  - `r`: Raw ouput (strips the quotes from text strings, perfect for variables
+    ).
+  - **Nested Keys:** Use dots to drill down (e.g., '.owner.login').
+  - **Multiple Keys:** Seperated with commas (e.g., '.ip, .city').
+- **Command Substitution:**
+  - `MY_VAR=$(curl -s URL | jq -r '.key')` (Traps API data directly into a Bash
+    variable).
+- **IaC (Infrastructure as Code) Principles**: Managing and provisioning
+  computing infrastructure through machine-readable definition files
+  (e.g., Terraform, Ansible), rather than physical hardware configuration or
+  interactive configuration tools.
 
 ---
 

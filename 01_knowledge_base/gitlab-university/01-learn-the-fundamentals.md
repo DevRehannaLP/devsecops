@@ -70,7 +70,7 @@ feature using GitLab.** You'll watch them work through every step: creating
 issues, writing code, reviewing changes, running tests, scanning for security
 issues, and deploying to production.
 
-![Pic 1](/home/rlpor/git_repos/devsecops/01_knowledge_base/gitlab-university/intro-to-gitlab-photos/1.jpg)
+![Pic 1](intro-to-gitlab-photos/1.jpg)
 
 By following their real-world workflow, you'll see exactly where everything
 lives in GitLab, how the pieces connect, and why teams that use unified
@@ -89,28 +89,28 @@ their biggest challenge.
 Writes code, reviews code changes, fixes bugs. Tired of switching between 6
 tools just to ship one feature.
 
-![Picture of Glasses](/home/rlpor/git_repos/devsecops/01_knowledge_base/gitlab-university/intro-to-gitlab-photos/2.jpg)
+![Picture of Glasses](intro-to-gitlab-phtoos/2.jpg)
 
 ### Security Engineer
 
 Protects player data and game servers. Finds vulnerabilities weeks after code
 ships, when they're expensive to fix.
 
-![Security Pic with a computer mouse hand](/home/rlpor/git_repos/devsecops/01_knowledge_base/gitlab-university/intro-to-gitlab-photos/3.jpg)
+![Security Pic with a computer mouse hand](intro-to-gitlab-photos/3.jpg)
 
 #### Product Manager
 
 Defines features, tracks progress, reports status. Manually updates stakeholders
 from multiple disconnected tools.
 
-![Man making notes on tack board](/home/rlpor/git_repos/devsecops/01_knowledge_base/gitlab-university/intro-to-gitlab-photos/4.jpg)
+![Man making notes on tack board](intro-to-gitlab-phtoos/4.jpg)
 
 ### QA Engineer
 
 Tests features, writes automated tests. Waits hours for devs to manually deploy
 builds to test environments.
 
-![Woman working at her desk](/home/rlpor/git_repos/devsecops/01_knowledge_base/gitlab-university/intro-to-gitlab-photos/5.jpg)
+![Woman working at her desk](intro-to-gitlab-photos/5.jpg)
 
 **Current state:** Fragmented tools | weeks to months per release | Productivity
 suffering.

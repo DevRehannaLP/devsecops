@@ -102,40 +102,62 @@ Details worth keeping:
   to `PATH`.
 - **`/dev` details:** `/dev/sda` is the first SATA/SCSI disk, `/dev/sda1` its
   first partition, `/dev/nvme0n1` an NVMe SSD. Special files: `/dev/null`
-  (black hole), `/dev/zero` (endless zeros), `/dev/random` and `/dev/urandom` (random data).
-- **`/proc` vs `/sys` vs `/dev`:** `/dev` is hardware access, `/proc` is processes and kernel stats, `/sys` is hardware structure and drivers. `/proc/<PID>/cmdline` shows how a process was started.
-- **`/boot` details:** kernel files are named `vmlinuz-...`, initramfs is `initrd.img-...`, GRUB config is under `/boot/grub/`. A full `/boot` can block updates.
+  (black hole), `/dev/zero` (endless zeros), `/dev/random` and `/dev/urandom`
+  (random data).
+- **`/proc` vs `/sys` vs `/dev`:** `/dev` is hardware access, `/proc` is
+  processes and kernel stats, `/sys` is hardware structure and drivers.
+  `/proc/<PID>/cmdline` shows how a process was started.
+- **`/boot` details:** kernel files are named `vmlinuz-...`, initramfs is
+  `initrd.img-...`, GRUB config is under `/boot/grub/`. A full `/boot` can block
+  updates.
 - **`/lib` details:** `ldd /usr/bin/program` lists the libraries a program needs.
 
 ### 1.2 Boot Process
 
 The order never changes:
 
-1. **BIOS/UEFI** (firmware on the motherboard). Runs POST (power-on self-test), then looks for a bootloader. BIOS is the old way (MBR). UEFI is the modern way (GPT, faster, more secure, supports Secure Boot, uses an EFI System Partition (ESP, FAT32)).
-2. **GRUB** (Grand Unified Bootloader). First software loaded from disk. Shows the boot menu and loads the kernel.
-3. **initrd/initramfs.** A small temporary filesystem in RAM with the drivers the kernel needs to find the real root filesystem.
-4. **Kernel** (`vmlinuz-...`). Takes over CPU, memory, and hardware, loads drivers, mounts the real root `/`.
-5. **systemd.** The first process, always **PID 1**. Starts all services and reaches the default target (`multi-user.target` for servers, `graphical.target` for desktops).
+1. **BIOS/UEFI** (firmware on the motherboard). Runs POST (power-on self-test),
+   then looks for a bootloader. BIOS is the old way (MBR). UEFI is the modern
+   way (GPT, faster, more secure, supports Secure Boot, uses an EFI System
+   Partition (ESP, FAT32)).
+2. **GRUB** (Grand Unified Bootloader). First software loaded from disk. Shows the
+   boot menu and loads the kernel.
+3. **initrd/initramfs.** A small temporary filesystem in RAM with the drivers the
+   kernel needs to find the real root filesystem.
+4. **Kernel** (`vmlinuz-...`). Takes over CPU, memory, and hardware, loads
+   drivers, mounts the real root `/`.
+5. **systemd.** The first process, always **PID 1**. Starts all services and
+   reaches the default target (`multi-user.target` for servers,
+   `graphical.target` for desktops).
+6. **Target (Runlevel):** This is where you land.
 
-**PXE (Preboot Execution Environment):** boots a machine over the network instead of a local disk. Used in data centers to deploy Linux to many machines at once.
+- [NOTE]: **PXE (Preboot Execution Environment):** boots a machine over the network
+  instead of a local disk. Used in data centers to deploy Linux to many machines
+  at once.
 
 **Bootloader config and kernel parameters (added):**
 
 - GRUB settings live in `/etc/default/grub` (kernel parameters go in `GRUB_CMDLINE_LINUX`).
-- The generated config is `/boot/grub/grub.cfg`. Do not edit it by hand. Regenerate with `update-grub` (Debian/Ubuntu) or `grub2-mkconfig -o ...` (RHEL family).
-- At the boot menu, press `e` to edit parameters for one boot. Examples: `quiet`, `ro`, `systemd.unit=rescue.target`.
+- The generated config is `/boot/grub/grub.cfg`. Do not edit it by hand.
+  Regenerate with `update-grub` (Debian/Ubuntu) or `grub2-mkconfig -o ...`
+  (RHEL family).
+- At the boot menu, press `e` to edit parameters for one boot. Examples:
+  `quiet`, `ro`, `systemd.unit=rescue.target`.
 - A corrupted GRUB config drops me to a `grub rescue>` prompt.
 
-**initrd management (added):** rebuild it with `update-initramfs -u` (Debian/Ubuntu), `dracut --force` (RHEL family), or the older `mkinitrd`.
+**initrd management (added):** rebuild it with `update-initramfs -u`
+(Debian/Ubuntu), `dracut --force` (RHEL family), or the older `mkinitrd`.
 
 **Exam tricks:**
 
 - First process the kernel starts: systemd (PID 1).
-- Kernel can't find the root filesystem: it drops to an initramfs/emergency shell (or a kernel panic).
+- Kernel can't find the root filesystem: it drops to an initramfs/emergency
+  shell (or a kernel panic).
 - GRUB broken: boot a live USB, chroot into the system, and reinstall GRUB.
 - Kernel messages: `dmesg`. This boot's logs: `journalctl -b`.
 
-**WSL note:** WSL does not boot through GRUB, so bootloader work can only be studied, not practiced there.
+**WSL note:** WSL does not boot through GRUB, so bootloader work can only be
+studied, not practiced there.
 
 ### 1.3 Server Architectures
 
@@ -146,7 +168,8 @@ The order never changes:
 | `AArch64`          | 64-bit ARM: Raspberry Pi, cloud servers, mobile      |
 | `RISC-V`           | Open-source architecture, emerging, embedded systems |
 
-Check mine with `uname -m` or `lscpu`. Most Linux servers run x86_64. AArch64 is growing fast in the cloud.
+Check mine with `uname -m` or `lscpu`. Most Linux servers run x86_64. AArch64 is
+growing fast in the cloud.
 
 ### 1.4 Distributions (added)
 
@@ -174,8 +197,10 @@ Linux itself uses the GPL, a copyleft license.
 
 ### 1.7 Kernel & Locale (added)
 
-- **sysctl**: Runtime kernel tuning. `sysctl -a` (list), `sysctl -p` (reload). Permanent changes go in `/etc/sysctl.conf`.
-- **locale**: `locale` (check current language). `localectl` (change language/keyboard layout).
+- **sysctl**: Runtime kernel tuning. `sysctl -a` (list), `sysctl -p` (reload).
+  Permanent changes go in `/etc/sysctl.conf`.
+- **locale**: `locale` (check current language). `localectl`
+  (change language/keyboard layout).
 
 ---
 
@@ -183,7 +208,8 @@ Linux itself uses the GPL, a copyleft license.
 
 ### Kernel modules
 
-Modules are drivers the kernel loads on demand. They live in `/lib/modules/<kernel version>/`.
+Modules are drivers the kernel loads on demand. They live in
+`/lib/modules/<kernel version>/`.
 
 | Command            | Does                                                  |
 | ------------------ | ----------------------------------------------------- |
@@ -216,13 +242,15 @@ Blacklisting a module: add `blacklist name` to a file in `/etc/modprobe.d/`.
 ### Custom hardware
 
 - Embedded systems are small, single-purpose devices running Linux.
-- GPU use cases include machine learning and rendering. `nvtop` monitors GPU usage like `htop` does for the CPU.
+- GPU use cases include machine learning and rendering. `nvtop` monitors GPU
+  usage like `htop` does for the CPU.
 
 ---
 
 ## 3. Storage Management (1.3)
 
-In Linux a drive is a file in `/dev`. To use it, I mount it to a directory (a mount point). Windows uses drive letters. Linux uses paths.
+In Linux a drive is a file in `/dev`. To use it, I mount it to a directory
+(a mount point). Windows uses drive letters. Linux uses paths.
 
 ### Checking space
 
@@ -235,7 +263,8 @@ du -sh *               # size of everything in the current directory
 ```
 
 - `df` = how much space on the whole drive. `du` = how much one folder uses.
-- "I can't save files" → check `df -h` for 100%. Then `du -sh /var/log/*` to find the culprit.
+- "I can't save files" → check `df -h` for 100%. Then `du -sh /var/log/*` to
+  find the culprit.
 
 ### Viewing devices
 
@@ -246,9 +275,12 @@ blkid                  # UUIDs and filesystem types
 findmnt                # what is mounted where (added)
 ```
 
-Example `lsblk`: `sda` is the first disk, `sda1` and `sda2` are partitions, `MOUNTPOINT` is where it appears in the tree.
+Example `lsblk`: `sda` is the first disk, `sda1` and `sda2` are partitions,
+`MOUNTPOINT` is where it appears in the tree.
 
-**Swap:** disk space used as overflow when RAM is full. Slower than RAM, but it keeps the system from crashing. Shows as `[SWAP]` in `lsblk`. Created with `mkswap`, enabled with `swapon`.
+**Swap:** disk space used as overflow when RAM is full. Slower than RAM, but it
+keeps the system from crashing. Shows as `[SWAP]` in `lsblk`. Created with
+`mkswap`, enabled with `swapon`.
 
 ### Partitions (added)
 
@@ -284,7 +316,8 @@ sudo umount /mnt/data               # unmount (note: umount, not unmount)
 mount | grep sdb                    # is it mounted?
 ```
 
-- "target is busy" means a file is open or my terminal is inside that directory. Close it or `cd` out.
+- "target is busy" means a file is open or my terminal is inside that directory.
+  Close it or `cd` out.
 
 **Permanent mounts: `/etc/fstab`**
 
@@ -292,15 +325,20 @@ mount | grep sdb                    # is it mounted?
 2. Create the folder: `sudo mkdir /mnt/data`
 3. Edit fstab: `sudo nano /etc/fstab`
 4. Add: `UUID=xxxx-xxxx /mnt/data ext4 defaults 0 2`
-5. **Test it:** `sudo mount -a`. If this errors, fix it before rebooting, because a bad line can break boot.
+5. **Test it:** `sudo mount -a`. If this errors, fix it before rebooting,
+   because a bad line can break boot.
 
-Six fields: device (use `UUID=`), mount point, filesystem type, options, dump (0 = no backup), fsck order (0 = skip, 1 = root, 2 = others).
+Six fields: device (use `UUID=`), mount point, filesystem type, options, dump
+(0 = no backup), fsck order (0 = skip, 1 = root, 2 = others).
 
-**Why UUID:** device names like `/dev/sdb1` can change when I plug in another drive. UUIDs don't. A drive that vanished after reboot probably was never added to fstab.
+**Why UUID:** device names like `/dev/sdb1` can change when I plug in another
+drive. UUIDs don't. A drive that vanished after reboot probably was never added
+to fstab.
 
-Mount-state files (added): `/etc/fstab` (what _should_ mount), `/proc/mounts` and `/etc/mtab` (what _is_ mounted now).
+Mount-state files (added): `/etc/fstab` (what _should_ mount), `/proc/mounts`
+and `/etc/mtab` (what _is_ mounted now).
 
-**Mount options (added)**
+- **Mount options (added)**
 
 | Option                   | Meaning                                                                               |
 | ------------------------ | ------------------------------------------------------------------------------------- |
@@ -316,7 +354,8 @@ Mount-state files (added): `/etc/fstab` (what _should_ mount), `/proc/mounts` an
 
 ### LVM: Logical Volume Manager (added)
 
-Three layers: **physical volume (PV)** → **volume group (VG)** → **logical volume (LV)**.
+Three layers: **physical volume (PV)** → **volume group (VG)** → **logical
+volume (LV)**.
 
 | Layer | Create                        | Inspect                      | Other                                                      |
 | ----- | ----------------------------- | ---------------------------- | ---------------------------------------------------------- |
@@ -336,7 +375,8 @@ sudo xfs_growfs /mnt/data             # xfs (mount point)
 
 ### RAID (added)
 
-`mdadm` builds software RAID. Check status with `cat /proc/mdstat` or `mdadm --detail /dev/md0`.
+`mdadm` builds software RAID. Check status with `cat /proc/mdstat` or
+`mdadm --detail /dev/md0`.
 
 | Level   | What it does             | Notes                                                                                      |
 | ------- | ------------------------ | ------------------------------------------------------------------------------------------ |
@@ -349,11 +389,13 @@ sudo xfs_growfs /mnt/data             # xfs (mount point)
 ### Network mounts (added)
 
 - **NFS** (Linux/Unix sharing): `sudo mount -t nfs server:/export /mnt/nfs`
-- **SMB/Samba (CIFS)** (Windows sharing): `sudo mount -t cifs //server/share /mnt/share -o username=me`
+- **SMB/Samba (CIFS)** (Windows sharing):
+  `sudo mount -t cifs //server/share /mnt/share -o username=me`
 
 ### Inodes (added)
 
-Every file uses one inode. A disk can have free space but be out of inodes: "No space left on device" while `df -h` looks fine. Check with `df -i`.
+Every file uses one inode. A disk can have free space but be out of inodes:
+"No space left on device" while `df -h` looks fine. Check with `df -i`.
 
 ---
 
@@ -370,7 +412,9 @@ Every file uses one inode. A disk can have free space but be out of inodes: "No 
 
 ### NetworkManager and Netplan
 
-- **NetworkManager:** `nmcli device status`, `nmcli connection show`, `nmcli connection up|down name`. The objectives list `nmcli` and `nmconnect`. `nmcli` is the one to know cold.
+- **NetworkManager:** `nmcli device status`, `nmcli connection show`,
+  `nmcli connection up|down name`. The objectives list `nmcli` and `nmconnect`.
+  `nmcli` is the one to know cold.
 - **Netplan** (Ubuntu): YAML files in `/etc/netplan/`.
   - `sudo netplan try` applies with an automatic rollback if I lose connectivity
   - `sudo netplan apply` applies for good
@@ -394,7 +438,8 @@ Every file uses one inode. A disk can have free space but be out of inodes: "No 
 | `iperf3`                            | Measure bandwidth                                                                     |
 | `hostname`                          | Show or set the host name                                                             |
 
-WSL note: WSL networking is managed by Windows, so some of this behaves differently there.
+WSL note: WSL networking is managed by Windows, so some of this behaves
+differently there.
 
 ---
 
@@ -426,7 +471,8 @@ cat file.txt | wc -l        # count lines
 command | tee file.txt      # show AND save output
 ```
 
-Chaining: `cmd1 ; cmd2` (both), `cmd1 && cmd2` (only if cmd1 succeeded), `cmd1 || cmd2` (only if cmd1 failed).
+Chaining: `cmd1 ; cmd2` (both), `cmd1 && cmd2` (only if cmd1 succeeded),
+`cmd1 || cmd2` (only if cmd1 failed).
 
 ### Exit codes
 
@@ -528,7 +574,8 @@ tar -tzvf backup.tar.gz                 # peek inside
 tar -tvf backup.tar.gz | grep index.html
 ```
 
-Danger: extracting in the wrong directory dumps files there and may overwrite existing ones. Check the destination first.
+Danger: extracting in the wrong directory dumps files there and may overwrite
+existing ones. Check the destination first.
 
 ### Compression tools
 
@@ -562,8 +609,10 @@ Strength: xz is smallest and slowest, then bzip2, then gzip fastest.
 ## 7. Virtualization (1.7) (added)
 
 - **QEMU:** emulator that runs virtual machines.
-- **KVM:** Linux kernel module that gives QEMU hardware acceleration. Together: QEMU/KVM.
-- **libvirt:** management layer. Tools: `virsh` (command line) and `virt-manager` (GUI).
+- **KVM:** Linux kernel module that gives QEMU hardware acceleration. Together:
+  QEMU/KVM.
+- **libvirt:** management layer. Tools: `virsh` (command line) and
+  `virt-manager` (GUI).
 - **VirtIO:** paravirtualized drivers, much faster than emulated hardware.
 - Check hardware support: `lscpu | grep -i virtualization` and look for `/dev/kvm`.
 
@@ -574,11 +623,15 @@ virsh shutdown vmname
 virsh snapshot-create-as vmname snap1
 ```
 
-**Disk images:** `raw` (simple) and `qcow2` (copy-on-write, supports snapshots). Manage with `qemu-img info`, `qemu-img convert`, `qemu-img resize`.
+**Disk images:** `raw` (simple) and `qcow2` (copy-on-write, supports snapshots).
+Manage with `qemu-img info`, `qemu-img convert`, `qemu-img resize`.
 
-**VM operations:** adjust CPU, RAM, storage, and network. Use baseline image templates, cloning, snapshots, and migrations. VM states: running, paused, shut off. Nested virtualization means running a hypervisor inside a VM.
+**VM operations:** adjust CPU, RAM, storage, and network. Use baseline image
+templates, cloning, snapshots, and migrations. VM states: running, paused, shut
+off. Nested virtualization means running a hypervisor inside a VM.
 
-**Bare metal vs VM:** bare metal runs straight on hardware (max performance). VMs share hardware (flexible, isolated, easy to snapshot).
+**Bare metal vs VM:** bare metal runs straight on hardware (max performance).
+VMs share hardware (flexible, isolated, easy to snapshot).
 
 **Virtual network types:**
 
@@ -644,7 +697,8 @@ Always run `apt update` first. "Unable to locate package" means I forgot it.
 
 ### dpkg (low level)
 
-`apt` uses `dpkg` under the hood. `dpkg` works on single `.deb` files and **does not resolve dependencies**.
+`apt` uses `dpkg` under the hood. `dpkg` works on single `.deb` files and **does
+not resolve dependencies**.
 
 ```bash
 sudo dpkg -i file.deb     # install a .deb
@@ -691,8 +745,8 @@ systemd is PID 1 and manages services, timers, mounts, and targets.
 
 ```bash
 sudo systemctl start|stop|restart|reload|status <service>
-sudo systemctl enable|disable <service>        # boot behavior
-sudo systemctl enable --now <service>          # enable AND start
+sudo systemctl enable|disable <service>         # boot behavior
+sudo systemctl enable --now <service>           # enable AND start
 systemctl is-active <service>
 systemctl is-enabled <service>
 systemctl list-units --type=service [--all]
@@ -701,9 +755,11 @@ systemctl --failed
 
 - **start/stop** = now. **enable/disable** = boot. Independent.
 - `restart` = stop then start. `reload` = re-read config without stopping.
-- `mask` blocks a service from starting at all (even manually). `unmask` reverses it (added).
+- `mask` blocks a service from starting at all (even manually). `unmask`
+  reverses it (added).
 - After editing a unit file: `sudo systemctl daemon-reload` (added).
-- Unit files: admin-made in `/etc/systemd/system/`, package-provided in `/usr/lib/systemd/system/` (added).
+- Unit files: admin-made in `/etc/systemd/system/`, package-provided in
+  `/usr/lib/systemd/system/` (added).
 - `sudo systemctl edit <service>` makes a safe override (added).
 
 **Targets (added):**
@@ -728,15 +784,18 @@ systemd-analyze blame      # slow startup? find the slow units
 
 ### Viewing processes
 
-- `ps aux`: snapshot of all processes (`a` all users, `u` user format, `x` no terminal). `ps -ef` is the full listing.
+- `ps aux`: snapshot of all processes (`a` all users, `u` user format, `x` no
+  terminal). `ps -ef` is the full listing.
 - `top`: real-time view (`k` kills, `q` quits). First stop if the server is slow.
 - `htop`: colorful `top` (`sudo apt install htop`).
-- Also know (added): `pstree`, `pidstat`, `mpstat`, `atop`, `strace`, `lsof`, and `/proc/<PID>`.
+- Also know (added): `pstree`, `pidstat`, `mpstat`, `atop`, `strace`, `lsof`,
+  and `/proc/<PID>`.
 
 **Process IDs and states (added):**
 
 - PID = process ID, PPID = parent's PID. systemd is PID 1.
-- States: Running, Sleeping, Blocked, Stopped, **Zombie** (finished but not yet cleaned up by its parent).
+- States: Running, Sleeping, Blocked, Stopped, **Zombie** (finished but not yet
+  cleaned up by its parent).
 
 ### Stopping processes
 
@@ -751,7 +810,8 @@ Signals to know: **1 HUP** (hang up, often reload config), **9 KILL**, **15 TERM
 
 ### Priority
 
-- `nice -n 10 command` starts with low priority. `renice 10 -p PID` changes a running process.
+- `nice -n 10 command` starts with low priority. `renice 10 -p PID` changes a
+  running process.
 - Range: -20 (highest priority) to 19 (lowest). Default is 0.
 - Only root can set negative values. Regular users can only lower priority.
 
@@ -773,10 +833,16 @@ Signals to know: **1 HUP** (hang up, often reload config), **9 KILL**, **15 TERM
 
 ### Where logs live
 
-- `/var/log/`: `syslog` or `messages` (general), `auth.log` or `secure` (logins), `dmesg` (kernel), service logs like `nginx/error.log`.
+- `/var/log/`: `syslog` or `messages` (general), `auth.log` or `secure`
+  (logins), `dmesg` (kernel), service logs like `nginx/error.log`.
 - `rsyslog` is the classic logging service (added).
 
 ### journalctl (systemd logs)
+
+- [NOTE]: For a service that fails, the "gold standard" command is
+  `journalctl -u <service-name> --no-pager`. This command shows you the exact
+  error message. If the service crashes, it tells you why in the log. It's
+  faster than guessing.
 
 ```bash
 journalctl                  # everything
@@ -790,18 +856,24 @@ tail -f /var/log/syslog
 
 ### Log rotation: `logrotate`
 
-- Logs grow forever and can fill `/var`. `logrotate` compresses old logs (`syslog.1.gz`) and deletes ones past a set age.
+- Logs grow forever and can fill `/var`. `logrotate` compresses old logs
+  (`syslog.1.gz`) and deletes ones past a set age.
 - Config: `/etc/logrotate.conf` and `/etc/logrotate.d/`.
-- Disk full with a giant log file? The tool that should have prevented it is `logrotate`. Force a run: `logrotate -f /etc/logrotate.conf`.
+- Disk full with a giant log file? The tool that should have prevented it is
+  `logrotate`. Force a run: `logrotate -f /etc/logrotate.conf`.
 
 ---
 
 ## 13. Time and Date
 
 - Wrong time breaks SSL certificates, makes logs useless, and shifts cron schedules.
-- `timedatectl` shows time, timezone, and NTP status. `timedatectl set-timezone UTC` changes the zone. `timedatectl set-ntp true` turns on sync (added). `timedatectl set-time` sets it manually (avoid on production).
+- `timedatectl` shows time, timezone, and NTP status.
+  `timedatectl set-timezone UTC` changes the zone. `timedatectl set-ntp true`
+  turns on sync (added).
+  `timedatectl set-time` sets it manually (avoid on production).
 - `date` shows the time. `date +%Y-%m-%d` formats it.
-- NTP keeps clocks accurate. Common services: `chrony` (modern) and `ntp`. `chronyc tracking` shows drift (added). PTP is a more precise alternative (added).
+- NTP keeps clocks accurate. Common services: `chrony` (modern) and `ntp`.
+  `chronyc tracking` shows drift (added). PTP is a more precise alternative (added).
 
 ---
 
@@ -816,7 +888,8 @@ crontab -r      # remove ALL (careful)
 sudo crontab -e # root's crontab
 ```
 
-Five fields: **minute (0-59), hour (0-23), day of month (1-31), month (1-12), day of week (0-7, 0 and 7 are Sunday)**.
+Five fields: **minute (0-59), hour (0-23), day of month (1-31), month (1-12),
+day of week (0-7, 0 and 7 are Sunday)**.
 
 | Expression    | Meaning                          |
 | ------------- | -------------------------------- |
@@ -830,7 +903,8 @@ A syntax error means the job silently won't run. Verify with `crontab -l`.
 
 ### Other schedulers
 
-- **systemd timers:** `systemctl list-timers`, `systemctl enable name.timer`. Service-based alternative to cron.
+- **systemd timers:** `systemctl list-timers`, `systemctl enable name.timer`.
+  Service-based alternative to cron.
 - **`at`** (added): one-time jobs, e.g. `echo "backup.sh" | at 2am`.
 - **`anacron`** (added): runs missed jobs on machines that aren't always on.
 
@@ -843,7 +917,8 @@ Limit how much space a user or group can use.
 - `quota -u user`: show a user's usage and limits
 - `edquota -u user`: set limits
 - `repquota -a`: report on everyone
-- **Soft limit:** warning level, can be exceeded for a grace period. **Hard limit:** absolute, writes are blocked.
+- **Soft limit:** warning level, can be exceeded for a grace period.
+  **Hard limit:** absolute, writes are blocked.
 - Quotas need `usrquota`/`grpquota` mount options in `/etc/fstab` (added).
 - After adding the mount options, run `quotacheck -cug /mountpoint` to build the
   quota database, then `quotaon` to activate. Without these, quotas do nothing.
@@ -854,28 +929,32 @@ Example: 10 GB developer, soft 9 GB, hard 10 GB.
 
 ## Exam Gotchas (quick list)
 
-**File system and boot**
+- **File system and boot**
 
 - Parent of all directories: `/`. Root user's home: `/root`, not `/home/root`.
-- Most user apps are in `/usr/bin`. Third-party software goes in `/opt`. Manual installs go in `/usr/local`.
+- Most user apps are in `/usr/bin`. Third-party software goes in `/opt`. Manual
+  installs go in `/usr/local`.
 - `/tmp` is wiped on reboot. `/proc` and `/sys` are virtual.
 - Boot order: BIOS/UEFI → GRUB → initrd → kernel → systemd. systemd is PID 1.
 - Don't edit `/boot/grub/grub.cfg` by hand. Edit `/etc/default/grub` and regenerate.
 
-**Packages and services**
+- **Packages and services**
 
 - `apt update` refreshes the list. `apt upgrade` installs updates.
 - `remove` keeps config, `purge` removes it. `dpkg -i` doesn't resolve dependencies.
-- Broken install: `apt --fix-broken install`. Unconfigured package: `dpkg --configure -a`.
+- Broken install: `apt --fix-broken install`. Unconfigured package:
+  `dpkg --configure -a`.
 - `start` = now, `enable` = boot. `mask` is stronger than `disable`.
 - `restart` stops and starts, `reload` re-reads config.
 
-**Shell and archives**
+- **Shell and archives**
 
-- `>` overwrites, `>>` appends. `&&` runs on success, `||` on failure. Exit code 0 = success.
-- In `tar`, `f` goes right before the filename. `gzip` replaces the original unless `-k`.
+- `>` overwrites, `>>` appends. `&&` runs on success, `||` on failure. Exit code
+  0 = success.
+- In `tar`, `f` goes right before the filename. `gzip` replaces the original
+  unless `-k`.
 
-**Storage**
+- **Storage**
 
 - `umount`, not `unmount`. Use UUIDs in fstab and test with `mount -a`.
 - `df` = drive space, `du` = folder size, `df -i` = inodes.
@@ -885,9 +964,10 @@ Example: 10 GB developer, soft 9 GB, hard 10 GB.
 - RAID 0 has no redundancy.
 - Hard link survives deleting the original, symlink breaks.
 
-**Processes**
+- **Processes**
 
-- `kill` = SIGTERM (15), `kill -9` = SIGKILL. Only root can lower a nice value below 0.
+- `kill` = SIGTERM (15), `kill -9` = SIGKILL. Only root can lower a nice value
+  below 0.
 - `ps` is a snapshot, `top` is live.
 
 ---
@@ -898,10 +978,13 @@ Example: 10 GB developer, soft 9 GB, hard 10 GB.
 2. Name the boot steps in order, from firmware to target. What is PID 1?
 3. Where do kernel parameters for GRUB get edited, and how do I regenerate the config?
 4. What's the difference between `modprobe` and `insmod`?
-5. What is the difference between `apt remove` and `apt purge`? What fixes an install that failed halfway?
-6. What does `systemctl enable --now ssh` do? What's the difference between `mask` and `disable`?
+5. What is the difference between `apt remove` and `apt purge`? What fixes an
+   install that failed halfway?
+6. What does `systemctl enable --now ssh` do? What's the difference between
+   `mask` and `disable`?
 7. What does `cmd1 && cmd2` do if `cmd1` fails?
-8. Write the command to create a gzip tar archive of a folder, and the one to list its contents.
+8. Write the command to create a gzip tar archive of a folder, and the one to
+   list its contents.
 9. When would I use `rsync` instead of `cp`? What's dangerous about `dd`?
 10. What are the six fields of an `/etc/fstab` line, and why use UUIDs?
 11. How do I safely test an fstab change before rebooting?
@@ -915,7 +998,8 @@ Example: 10 GB developer, soft 9 GB, hard 10 GB.
 19. Which signal is `kill -9`, and why is it a last resort?
 20. What does the cron expression `0 2 * * *` mean?
 21. What is a zombie process?
-22. Server stopped accepting connections and `/var/log` has a 50 GB file. What went wrong, and which tool prevents it?
+22. Server stopped accepting connections and `/var/log` has a 50 GB file. What
+    went wrong, and which tool prevents it?
 
 ---
 
@@ -931,6 +1015,6 @@ Example: 10 GB developer, soft 9 GB, hard 10 GB.
 
 ---
 
-_CompTIA Linux+ XK0-006 | Week 1 Master Notes | DevRehannaLP_
+- _CompTIA Linux+ XK0-006 | Week 1 Master Notes | DevRehannaLP_
 
 ∞ ☬ DevRehannaLP ☬ | DevSecOps ∞

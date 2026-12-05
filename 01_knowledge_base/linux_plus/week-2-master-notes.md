@@ -423,6 +423,10 @@ Spot them: `ls -l /usr/bin/passwd` (the `s`), `ls -ld /tmp` (the `t`).
 
 Attributes sit below normal permissions and can stop even root.
 
+- [NOTE]: chattr +i makes a file **immutable.** Even the root user cannot
+  delete, move, or edit it. It only allows you to read it.
+- [NOTE]: **When to use it:** You use `chattr +i` for critical configuration file (like `/etc/passwd` or `/etc/shadow`) to stop hackers (and clumsy admins) from changing them.
+
 ```bash
 lsattr file                  # view attributes
 sudo chattr +i file          # immutable: can't modify, delete, or rename, even as root

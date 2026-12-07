@@ -1,8 +1,12 @@
+# Becoming a Linux Administrator: A Comprehensive Guide
+
+DevRehannaLP
+11:34 AM
+2026-12-07
+
 <!-- Sourced from <https://linuxvox.com/blog/how-to-become-linux-
 administrator/> -->
 <!-- Reconstruced by ∞ ☬ DevRehannaLP ☬ ∞ with correct markdown lint -->
-
-# Becoming a Linux Administrator: A Comprehensive Guide
 
 - In today's technology-driven world, Linux has become the backbone of many IT
 infrastructures. From servers powering websites to cloud computing platforms,

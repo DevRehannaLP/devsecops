@@ -65,7 +65,7 @@ folder of the root user. `cd /` goes to the top, `cd ~` goes to my own home.
 | Directory        | Purpose                                                                 | Exam trick / warning                                                    |
 | ---------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `/`              | Top of the tree, parent of everything                                   | Only one root directory. Never delete from it unless sure               |
-| `/bin`           | Essential commands for all users (`ls`, `cp`, `mv`, `cat`, `rm`, `pwd`) | On modern Ubuntu, `/bin` is a symlink to `/usr/bin`, `/sbin` and `/lib` |
+| `/bin`           | Essential commands for all users (`ls`, `cp`, `mv`, `cat`, `rm`, `pwd`) | On modern Ubuntu, `/bin` is a symlink to `/usr/bin`|
 | `/sbin`          | Admin commands (`reboot`, `fdisk`, `mkfs`, `fsck`, `ip`)                | Usually needs `sudo`                                                    |
 | `/usr`           | "Unix System Resources": most installed software, docs, libraries       | Where most user apps live is `/usr/bin`, not `/bin`                     |
 | `/usr/local`     | Software I compile or install manually                                  | Survives system updates                                                 |
@@ -198,7 +198,9 @@ Linux itself uses the GPL, a copyleft license.
 ### 1.7 Kernel & Locale (added)
 
 - **sysctl**: Runtime kernel tuning. `sysctl -a` (list), `sysctl -p` (reload).
-  Permanent changes go in `/etc/sysctl.conf`.
+  Permanent changes go in `/etc/sysctl.conf` `sysctl -w` for setting a value at
+  runtime. Persistent settings are better placed in `/etc/sysctl.d/` than in
+  `sysctl.conf`
 - **locale**: `locale` (check current language). `localectl`
   (change language/keyboard layout).
 
@@ -384,7 +386,7 @@ sudo xfs_growfs /mnt/data             # xfs (mount point)
 | RAID 1  | Mirroring                | Survives 1 disk failure                                                                    |
 | RAID 5  | Striping + parity        | Min 3 disks, survives 1 failure                                                            |
 | RAID 6  | Striping + double parity | Min 4 disks, survives 2 failures                                                           |
-| RAID 10 | Mirror + stripe          | Min 4 disks. Two failures can still kill it if both dead disk are in the same mirror pair. |
+| RAID 10 | Mirror + stripe          | Min 4 disks. Two failures can still kill it if both dead disks are in the same mirror pair. |
 
 ### Network mounts (added)
 
@@ -503,8 +505,8 @@ today=$(date)             # command substitution
 
 ### Shell startup files (added)
 
-- `~/.bashrc`: runs for each new interactive terminal
-- `~/.bash_profile` / `~/.profile`: run at login
+- `~/.bashrc`: is read by interactive non-login shells, and login shells read 
+  `~/.bash_profile` or `~/.profile`, which usually source `.bashrc`.
 - Reload without reopening: `source ~/.bashrc`
 
 ### Paths (added)
@@ -594,10 +596,11 @@ Strength: xz is smallest and slowest, then bzip2, then gzip fastest.
 | Tool                     | Use                                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------------- |
 | `cpio`                   | Another archiver (reads a file list from stdin)                                       |
-| `rsync -av src/ dest/`   | Efficient copying, only transfers changes, works over SSH. `--delete` mirrors exactly |
+| `rsync/ -av src/ dest/`   | Efficient copying, only transfers changes, works over SSH. `--delete` mirrors exactly |
 | `dd if=src of=dest`      | Raw copy of disks and images. **A wrong `of=` destroys the target**                   |
 | `ddrescue`               | Copy from failing disks, skipping bad sectors                                         |
 | `zcat`, `zgrep`, `zless` | Read compressed files without extracting                                              |
+|`src/` | copies the contents, `src` sopes the folder itself.|
 
 **Exam tricks:**
 
@@ -806,7 +809,8 @@ systemd-analyze blame      # slow startup? find the slow units
 | `killall name`  | Kill by name                                                 |
 | `pkill pattern` | Kill by pattern (`pkill -f python`)                          |
 
-Signals to know: **1 HUP** (hang up, often reload config), **9 KILL**, **15 TERM**.
+Signals to know: **1 HUP, 2 INT** (Ctrl+c), **9 KILL,15 TERM, 18 CONT, 19 STOP,
+20 TSTP** (Ctrl+z).
 
 ### Priority
 
@@ -849,7 +853,9 @@ journalctl                  # everything
 journalctl -f               # follow live
 journalctl -u nginx         # one service
 journalctl -b               # this boot
-journalctl -b -1            # previous boot
+journalctl -b -1            # only works if the journal is persistent (/var/log
+                            # /journal exist). On many systems it isn't, so
+                            # "no previous boot" is a common result.
 tail -n 100 /var/log/syslog
 tail -f /var/log/syslog
 ```
@@ -882,7 +888,10 @@ tail -f /var/log/syslog
 ### cron
 
 ```bash
-crontab -e      # edit mine
+crontab -e      # checks syntax when you save, so a bad schedule line usually
+                # gets caught.  What fails silently is a command that errors at
+                # run time, often because cron has a minimal `PATH`. Use full
+                # paths in cron jobs.
 crontab -l      # list mine
 crontab -r      # remove ALL (careful)
 sudo crontab -e # root's crontab
@@ -919,7 +928,9 @@ Limit how much space a user or group can use.
 - `repquota -a`: report on everyone
 - **Soft limit:** warning level, can be exceeded for a grace period.
   **Hard limit:** absolute, writes are blocked.
-- Quotas need `usrquota`/`grpquota` mount options in `/etc/fstab` (added).
+- Quotas need `usrquota`/`grpquota` mount options in `/etc/fstab` (added). XFS
+  uses different mount options (uquota, gquota) and is managed with `xfs_quota`,
+  not `quotacheck` / `edquota`.
 - After adding the mount options, run `quotacheck -cug /mountpoint` to build the
   quota database, then `quotaon` to activate. Without these, quotas do nothing.
 
@@ -966,8 +977,8 @@ Example: 10 GB developer, soft 9 GB, hard 10 GB.
 
 - **Processes**
 
-- `kill` = SIGTERM (15), `kill -9` = SIGKILL. Only root can lower a nice value
-  below 0.
+- `kill` = SIGTERM (15), `kill -9` = SIGKILL. Only root can set a negative nice
+vaule or decrease nice.
 - `ps` is a snapshot, `top` is live.
 
 ---

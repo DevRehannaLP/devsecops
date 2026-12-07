@@ -482,11 +482,31 @@ Unit types: **services**, **timers**, **mounts**, **targets** (also sockets and 
 
 ```bash
 sudo systemctl start|stop|restart|reload|status <unit>
+sudo systemctl status <units>          # TROUBLESHOOTING: Shows Active state,
+                                       # Main PID, and recent log lines.
 sudo systemctl enable|disable <unit>
 sudo systemctl mask|unmask <unit>      # mask blocks it from starting at all
 sudo systemctl edit <unit>             # safe override file (drop-in) (added)
 sudo systemctl daemon-reload           # after changing unit files
 systemctl list-units --type=mount      # mounts are units too (added)
+```
+
+### The Boot States (targets)
+
+You know targets are like the old SysVinit runlevels, but do you know how to
+check or change them?
+
+```bash
+systemctl get-default                 # see current target (multi-user or graphical)
+systemctl set-default multi-user.target # Set to CLI mode (standard for servers)
+```
+### The Dependency Checker
+
+Sometimes a service won't start because it's waiting on a network socket or a
+mount point.
+
+```bash
+systemctl list-dependencies <unit>    # See what a service requires to run
 ```
 
 Unit files: admin-made in `/etc/systemd/system/`, package-provided in `/usr/lib/systemd/system/`.
@@ -583,6 +603,18 @@ journalctl -k                       # kernel messages only (added)
 journalctl --disk-usage             # how much space logs use (added)
 sudo journalctl --vacuum-time=7d    # trim old logs (added)
 ```
+
+### The Log Digger (journalctl)
+
+`systemctl status` only shows the last 10 lines of logs.  If you need to dig
+deeper into the actual system logs for a specific service, you use `journalctl`.
+
+```bash
+jouralctl -u <unit>                 # view all logs for a specific service
+journalctl -u <unit> -f             # Follow log in real-time (like tail -f)
+journalctl -p err                   # view all system logs with 'error' Priority
+```
+
 
 - Priorities (low number is worse): 0 emerg, 1 alert, 2 crit, 3 err, 4 warning, 5 notice, 6 info, 7 debug. `-p err` shows err and everything worse.
 - Reading a log line: `Apr 27 17:36:21 RehannaLP systemd-resolved[139]: Clock change detected.` is timestamp, hostname, service and PID, then the message.

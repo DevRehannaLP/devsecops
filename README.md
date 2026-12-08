@@ -1,42 +1,41 @@
-# 🛡 DevRehannaLP 🛡| DevSecOps Professional Workspace
+# 🐧 linux_sysadmin_os
 
-> _"Engineered for the journey from Linux System Administration to DevSecOps Engineering."_
+> A documented workspace tracking my path from Linux system administration
+> toward DevSecOps: study notes, labs, and automation scripts.
 
-## 🎯 Mission
+**Status:** Preparing for CompTIA Linux+ (XK0-006). Five weeks of study notes complete, practice testing underway.
 
-This repository is my professional command center. It is a scalable, highly
-organized workspace designed to track my progression, house my automation tools,
-and document my mastery of Linux, security, and infrastructure as code.
+## 🔧 Featured Work
 
-## 🗂️ Workspace Architecture
+| Script | What It Does |
+| ------ | ------------ |
+| [sysinfo.sh](./03_automation_tools/bash/sysinfo.sh) | Reports user, hostname, OS, memory, disk, and uptime |
+| [systemcheck.sh](./03_automation_tools/bash/systemcheck.sh) | System health check: date, user, uptime, disk usage, and firewall (ufw) status |
+| [disk-monitor.sh](./03_automation_tools/bash/disk-monitor.sh) | Disk usage monitor: logs disk usage and directory size, and warns above a set threshold |
+| [memory-monitor.sh](./03_automation_tools/bash/memory-monitor.sh) | Memory usage monitor: checks available memory on a loop and warns when it drops below a threshold. |
+| [signature-tool.sh](./bash/signature-tool.sh) | Prints a colored signature banner for terminal sessions |
+| [log-analyzer.py](./03_automation_tools/python/log-analyzer.py) | Parses logs to speed up troubleshooting |
+| [net-scanner.py](./03_automation_tools/python/net-scanner.py) | Shows devices on my network |
+| [system-hardening-audit.md](./01_knowledge_base/linux_plus/system-hardening-audit.md) | Write-up of a Linux hardening audit |
 
-Built on the principle of separation of concerns, this workspace scales from Day
-1 of training to Senior Engineer:
+## 🗂️ Workspace Layout
 
-- `01_knowledge_base/` : The Brain. Certifications (Linux+), cheatsheets, and
-  architectural notes.
-- `02_labs_and_playground/` : The Sandbox. Safe environments for TryHackMe,
-  breaking things, and testing.
-- `03_automation_tools/` : The Arsenal. Polished, production-ready Bash and
-  Python scripts.
-- `04_infrastructure_as_code/` : The Future. Docker, Ansible, Terraform, and
-  CI/CD pipelines.
-- `05_career_and_portfolio/` : The Front Door. Resumes, public projects, and
-  professional branding.
+| Folder | Contents |
+| ------ | -------- |
+| [`01_knowledge_base/`](./01_knowledge_base) | Linux+ weekly notes, cheatsheets, and administrator guides |
+| [`02_labs_and_playground/`](./02_labs_and_playground) | Bash tests and hands-on practice |
+| [`03_automation_tools/`](./03_automation_tools) | Bash and Python scripts |
+| [`04_infrastructure_as_code/`](./04_infrastructure_as_code) | *Planned:* Ansible, Docker, and CI/CD |
+| [`05_career_and_portfolio/`](./05_career_and_portfolio) | Portfolio notes and profile drafts |
 
-## 🛠️ Current Tech Stack & Environment
+## 🛠️ Environment
 
-- **OS:** WSL Ubuntu (Daily Driver)
-- **Editor:** Neovim (LazyVim, Telescope, Lazygit)
-- **Languages:** Python, Bash
-- **Active Focus:** CompTIA Linux+ (XK0-006), System Hardening, Automation
+- **OS:** Ubuntu on WSL (daily driver)
+- **Editor:** Neovim (LazyVim, Telescope, lazygit)
+- **Languages:** Bash, Python
+- **Current focus:** Linux+ (XK0-006), system hardening, automation
 
-## 📜 License & Usage
+## 📜 License
 
-Copyright (c) 2026 Rehanna. All Rights Reserved.
-This repository is for portfolio and educational demonstration purposes.
-Please see the [LICENSE](./LICENSE) file for full legal restrictions.
-
----
-
-_Built with discipline. Maintained with pride._
+Copyright (c) 2026 Rehanna. All rights reserved. Shared for portfolio and
+educational purposes. See [LICENSE](./LICENSE) for details.

@@ -11,7 +11,7 @@ own, and is tested on Ubuntu (WSL).
 | [sysinfo.sh](./bash/sysinfo.sh) | Reports user, hostname, OS, memory, disk, and uptime |
 | [systemcheck.sh](./bash/systemcheck.sh) | System health check (CONFIRM) |
 | [disk-monitor.sh](./bash/disk-monitor.sh) | Logs disk usage and directory size, and warns above a set threshold |
-| [memory-monitor.sh](./bash/memory-monitor.sh) | Memory usage monitor (CONFIRM). See [notes](./bash/memory-monitor-notes.md) |
+| [memory-monitor.sh](./bash/memory-monitor.sh) | Checks available memory on a loop and warns when it drops below a threshold. |
 | [signature-tool.sh](./bash/signature-tool.sh) | CONFIRM: one line on what it does |
 | [welcome.sh](./bash/welcome.sh) | CONFIRM: one line on what it does |
 
@@ -23,7 +23,7 @@ own, and is tested on Ubuntu (WSL).
 | [log-analyzer.py](./python/log-analyzer.py) | Parses logs to speed up troubleshooting |
 | [net-scanner.py](./python/net-scanner.py) | Shows devices on my network |
 | [password-strength-checker.py](./python/password-strength-checker.py) | Scores password strength with hidden input |
-| [file-organizer.py](./python/file-organizer.py) | Sorts files into folders by extension |
+| [file-organizer.py](./python/file-organizer.py) | Sorts files into folders by extension See below [Running a Script](#running-a-script) for example of script ran. |
 
 ## Running a script
 

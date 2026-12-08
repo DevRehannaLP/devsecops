@@ -1,5 +1,6 @@
-#!/bin/bash
-# ∞ ☬ DevRehannaLP ☬ | DevSecOps ∞ 20261603 1739
+#!/usr/bin/env bash
+# systemcheck.sh - quick system health check: date, user, uptime, disk, firewall
+# Usage: ./systemcheck.sh   (firewall check needs sudo)
 
 echo "=== System Check ==="
 echo "Date: $(date)"
@@ -8,10 +9,11 @@ echo "Directory: $(pwd)"
 echo "Uptime: $(uptime -p)"
 echo "Disk Usage: $(df -h ~ | tail -1 | awk '{print $5}') used"
 
-# Adding to the script to check firewall activity
-
-if sudo ufw status | grep -q "active"; then
-  echo -e "\e[32mSECURE (Active)\e[0m"
+# Firewall check
+if ! command -v ufw >/dev/null 2>&1; then
+  echo -e "Firewall: \e[33mufw not installed\e[0m"
+elif sudo ufw status | grep -q "^Status: active"; then
+  echo -e "Firewall: \e[32mSECURE (Active)\e[0m"
 else
-  echo -e "\e[31mWARNING (Inactive)\e[0m"
+  echo -e "Firewall: \e[31mWARNING (Inactive)\e[0m"
 fi

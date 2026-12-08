@@ -36,6 +36,38 @@ chmod +x bash/sysinfo.sh
 python3 python/log-analyzer.py
 ```
 
+```bash
+python3 file-organizer.py ~organizer_test
+```
+
+Output:
+
+```text
+WOULD MOVE: a.txt -> txt/
+WOULD MOVE: b.pdf -> pdf/
+WOULD MOVE: c.jpg -> jpg/
+WOULD MOVE: d.sh -> sh/
+
+4 files would be mnoved.
+Run again with --run to apply.
+```
+
+```bash
+python3 file-organizer.py ~/organizer_test --run to apply.
+```
+
+Output:
+
+```text
+python3 file-organizer.py ~/organizer_test
+MOVE: a.txt -> txt/
+MOVE: b.pdf -> pdf/
+MOVE c.jpg -> jpg/
+MOVE: d.sh -> sh/
+
+4 files(s) moved.
+```
+
 ## Notes
 
 - Scripts are written and tested on Ubuntu under WSL.

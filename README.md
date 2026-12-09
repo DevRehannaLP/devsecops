@@ -30,7 +30,7 @@
 
 ## 🛠️ Environment
 
-- **OS:** Ubuntu on WSL (daily driver)
+- **OS:** Ubuntu on VMware  (daily driver)
 - **Editor:** Neovim (LazyVim, Telescope, lazygit)
 - **Languages:** Bash, Python
 - **Current focus:** Linux+ (XK0-006), system hardening, automation

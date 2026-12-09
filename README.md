@@ -3,7 +3,8 @@
 > A documented workspace tracking my path from Linux system administration
 > toward DevSecOps: study notes, labs, and automation scripts.
 
-**Status:** Preparing for CompTIA Linux+ (XK0-006). Five weeks of study notes complete, practice testing underway.
+**Status:** Preparing for CompTIA Linux+ (XK0-006). Five weeks of study notes
+complete, practice testing underway.
 
 ## 🔧 Featured Work
 
